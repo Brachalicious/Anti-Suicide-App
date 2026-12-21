@@ -1834,7 +1834,6 @@
                     <button onclick="showSection('mood'); closeCrisisSupportMenu(); closeMobileNav()">📓 My Diary</button>
                     <button onclick="showSection('talk-to-god'); closeCrisisSupportMenu(); closeMobileNav()">🙏 Talk to ה'</button>
                     <button onclick="showBreathingTechniques(); closeCrisisSupportMenu(); closeMobileNav()">🧘 Guided Breathing Exercise</button>
-                    <button onclick="showSection('affirmation-cards'); closeCrisisSupportMenu(); closeMobileNav()">💫 Affirmation Cards</button>
                     <button onclick="showSection('crush-stigma'); closeCrisisSupportMenu(); closeMobileNav()">💪 Crush the Stigma</button>
                     <button onclick="showSection('bullying-support'); closeCrisisSupportMenu(); closeMobileNav()">🛡️ Bullying Support</button>
                     <button onclick="showSection('color-paint'); closeCrisisSupportMenu(); closeMobileNav()">🎨 Color & Paint</button>
@@ -19345,6 +19344,26 @@ Remember: Your goal is to be a supportive presence, not to fix everything. Somet
     })();
     </script>
     <!-- ===== END WHAT HAS HELPED ME TRACKER — JS ===== -->
+
+    <!-- Daily affirmation: open on page load, bottom right -->
+    <aside id="dailyAffirmationPopup" aria-label="Daily affirmation"
+           style="position:fixed; right:16px; bottom:16px; z-index:8000; width:300px; max-width:calc(100vw - 32px); max-height:45vh; overflow-y:auto; box-sizing:border-box; padding:16px; background:linear-gradient(135deg,#fce7f3,#ede9fe); border:2px solid #a855f7; border-radius:16px; box-shadow:0 8px 24px rgba(0,0,0,0.2); color:#831843; text-align:center;">
+        <button type="button" aria-label="Close daily affirmation" onclick="this.parentElement.style.display='none'"
+                style="position:absolute; top:4px; right:8px; background:none; border:none; font-size:22px; cursor:pointer; color:#831843;">&times;</button>
+        <div style="font-weight:800; margin-bottom:8px;">💫 Daily Affirmation</div>
+        <div id="dailyAffirmationVerse" style="font-family:Georgia,serif; font-weight:700; font-size:14px; line-height:1.5; margin-bottom:8px;"></div>
+        <div id="dailyAffirmationMessage" style="font-size:13px; line-height:1.5;"></div>
+    </aside>
+    <script>
+    (function () {
+        // Same affirmation all day, changes at local midnight
+        const now = new Date();
+        const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+        const today = affirmations[day % affirmations.length];
+        document.getElementById('dailyAffirmationVerse').textContent = today.verse;
+        document.getElementById('dailyAffirmationMessage').textContent = today.message;
+    })();
+    </script>
 
 </body>
 </html>
