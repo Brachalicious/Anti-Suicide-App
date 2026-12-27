@@ -2603,50 +2603,7 @@
                      place instead of being split across the dashboard too. -->
 
 
-                <div class="card" id="quick-support-tools-card">
-                    <!-- 1. Emergency Contacts -->
-                    <button class="btn" onclick="showContacts()" style="background:linear-gradient(135deg,#22c55e,#06b6d4,#3b82f6,#22c55e);background-size:300% 300%;animation:sunsetShift 5s ease infinite;">📞 Emergency Contacts</button>
-                    <!-- 2. Coping Strategies -->
-                    <button class="btn" onclick="showCoping()" style="background:linear-gradient(135deg,#06b6d4,#3b82f6,#34d399,#06b6d4);background-size:300% 300%;animation:sunsetShift 6s ease infinite;">🛠️ Coping Strategies</button>
-                    <!-- My Safety Plan now lives in the full Crisis Support tool's "🛡️ Safety Planning" subsection to keep related crisis resources together. -->
-                    <!-- 4. Breathing Exercises -->
-                    <button class="btn" onclick="showBreathingTechniques()" style="background:linear-gradient(135deg,#3b82f6,#06b6d4,#22c55e,#3b82f6);background-size:300% 300%;animation:sunsetShift 7s ease infinite;">🧘 Breathing Exercise</button>
-                    <!-- 5. Progressive Muscle Relaxation -->
-                    <button class="btn" onclick="startProgressiveMuscleRelaxation()" style="background:linear-gradient(135deg,#06b6d4,#22c55e,#34d399,#3b82f6);background-size:300% 300%;animation:sunsetShift 6.5s ease infinite;">💪 Progressive Muscle Relaxation</button>
-                    <!-- 6. Guided Meditation -->
-                    <button class="btn" onclick="startGuidedMeditation()" style="background:linear-gradient(135deg,#22c55e,#34d399,#06b6d4,#3b82f6,#22c55e);background-size:300% 300%;animation:sunsetShift 8s ease infinite;">🧘‍♀️ Guided Meditation</button>
 
-                    <!-- 7. Affirmations Mirror (collapsible) -->
-                    <div style="margin-top: 12px; border-radius: 16px; border: 2px solid #d4af37; background: linear-gradient(135deg, #1a0a2e, #2d1b4e);">
-                        <div onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'" style="cursor:pointer; background: linear-gradient(135deg, #2d1b4e, #4a2070); padding: 14px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(212,175,55,0.3); border-radius:14px 14px 0 0;">
-                            <span style="color:#d4af37; font-size:16px; font-weight:800; letter-spacing:1px;">🪞 Affirmation Mirror</span>
-                            <span style="color:#d4af37; font-size:18px;">▾</span>
-                        </div>
-                        <div style="display:none; padding: 14px;">
-                            <p style="color:#fce7f3; font-size:13px; margin-bottom:12px; text-align:center; opacity:0.85;">✨ Read it slowly. Say it out loud. Let it land.</p>
-                            <!-- Mirror session tracker -->
-                            <p id="mirrorPanelTracker" onclick="updateMirrorPanelTracker()" style="color:#d4af37; font-size:11px; text-align:center; margin-bottom:10px; cursor:default;"></p>
-                            <!-- Circular gold mirror display - tap to open live mirror -->
-                            <div onclick="openLiveMirror()" style="width:200px; height:200px; border-radius:50%; margin:0 auto 14px; overflow:hidden; border:5px solid #d4af37; box-shadow:0 0 28px rgba(212,175,55,0.6); cursor:pointer; position:relative; z-index:10;" title="Tap to see yourself">
-                                <img src="/public/mirror.png" alt="hello gorgeous mirror" style="width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;" />
-                                <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.45); color:#d4af37; font-size:11px; font-weight:700; text-align:center; padding:6px 4px; letter-spacing:0.5px; pointer-events:none;">👆 Tap to see you</div>
-                            </div>
-                            <!-- Nav buttons -->
-                            <div style="display:flex; gap:8px; margin-bottom:8px;">
-                                <button class="btn" style="flex:1; background:linear-gradient(135deg,#92400e,#d4af37); color:#1a0a2e; font-weight:800; font-size:13px; border:none; border-radius:10px; padding:10px;" onclick="prevGuidedAff()">← Prev</button>
-                                <button class="btn" style="flex:1; background:linear-gradient(135deg,#92400e,#d4af37); color:#1a0a2e; font-weight:800; font-size:13px; border:none; border-radius:10px; padding:10px;" onclick="nextGuidedAff()">Next →</button>
-                            </div>
-                            <p id="guidedAffCounter" style="color:#d4af37; font-size:12px; text-align:center; margin-bottom:10px; font-weight:700;">1 / 12</p>
-                            <!-- Say it + hear it -->
-                            <div style="display:flex; gap:8px;">
-                                <button style="flex:1; background:rgba(212,175,55,0.15); border:2px solid #d4af37; color:#d4af37; border-radius:10px; padding:9px; font-size:12px; font-weight:700; cursor:pointer;" onclick="startMirrorListening()">🎤 Say It</button>
-                                <button style="flex:1; background:rgba(212,175,55,0.15); border:2px solid #d4af37; color:#d4af37; border-radius:10px; padding:9px; font-size:12px; font-weight:700; cursor:pointer;" onclick="mirrorRepeatAff()">🔊 Hear It</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Find Professional Help button moved to top emergency area -->
-                </div>
 
                 <div class="card">
 
@@ -2753,6 +2710,53 @@
                     </div>
                     <textarea class="mood-note-area" id="home-mood-note" placeholder="Leave a note about how you're feeling..."></textarea>
                     <button class="btn" onclick="saveMoodHome()">Save Check-in</button>
+                </div>
+        </div>
+
+        <div id="quick-support-tools-page" class="section hidden">
+                <div class="card" id="quick-support-tools-card">
+                    <!-- 1. Emergency Contacts -->
+                    <button class="btn" onclick="showContacts()" style="background:linear-gradient(135deg,#22c55e,#06b6d4,#3b82f6,#22c55e);background-size:300% 300%;animation:sunsetShift 5s ease infinite;">📞 Emergency Contacts</button>
+                    <!-- 2. Coping Strategies -->
+                    <button class="btn" onclick="showCoping()" style="background:linear-gradient(135deg,#06b6d4,#3b82f6,#34d399,#06b6d4);background-size:300% 300%;animation:sunsetShift 6s ease infinite;">🛠️ Coping Strategies</button>
+                    <!-- My Safety Plan now lives in the full Crisis Support tool's "🛡️ Safety Planning" subsection to keep related crisis resources together. -->
+                    <!-- 4. Breathing Exercises -->
+                    <button class="btn" onclick="showBreathingTechniques()" style="background:linear-gradient(135deg,#3b82f6,#06b6d4,#22c55e,#3b82f6);background-size:300% 300%;animation:sunsetShift 7s ease infinite;">🧘 Breathing Exercise</button>
+                    <!-- 5. Progressive Muscle Relaxation -->
+                    <button class="btn" onclick="startProgressiveMuscleRelaxation()" style="background:linear-gradient(135deg,#06b6d4,#22c55e,#34d399,#3b82f6);background-size:300% 300%;animation:sunsetShift 6.5s ease infinite;">💪 Progressive Muscle Relaxation</button>
+                    <!-- 6. Guided Meditation -->
+                    <button class="btn" onclick="startGuidedMeditation()" style="background:linear-gradient(135deg,#22c55e,#34d399,#06b6d4,#3b82f6,#22c55e);background-size:300% 300%;animation:sunsetShift 8s ease infinite;">🧘‍♀️ Guided Meditation</button>
+
+                    <!-- 7. Affirmations Mirror (collapsible) -->
+                    <div style="margin-top: 12px; border-radius: 16px; border: 2px solid #d4af37; background: linear-gradient(135deg, #1a0a2e, #2d1b4e);">
+                        <div onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'" style="cursor:pointer; background: linear-gradient(135deg, #2d1b4e, #4a2070); padding: 14px 16px; display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid rgba(212,175,55,0.3); border-radius:14px 14px 0 0;">
+                            <span style="color:#d4af37; font-size:16px; font-weight:800; letter-spacing:1px;">🪞 Affirmation Mirror</span>
+                            <span style="color:#d4af37; font-size:18px;">▾</span>
+                        </div>
+                        <div style="display:none; padding: 14px;">
+                            <p style="color:#fce7f3; font-size:13px; margin-bottom:12px; text-align:center; opacity:0.85;">✨ Read it slowly. Say it out loud. Let it land.</p>
+                            <!-- Mirror session tracker -->
+                            <p id="mirrorPanelTracker" onclick="updateMirrorPanelTracker()" style="color:#d4af37; font-size:11px; text-align:center; margin-bottom:10px; cursor:default;"></p>
+                            <!-- Circular gold mirror display - tap to open live mirror -->
+                            <div onclick="openLiveMirror()" style="width:200px; height:200px; border-radius:50%; margin:0 auto 14px; overflow:hidden; border:5px solid #d4af37; box-shadow:0 0 28px rgba(212,175,55,0.6); cursor:pointer; position:relative; z-index:10;" title="Tap to see yourself">
+                                <img src="/public/mirror.png" alt="hello gorgeous mirror" style="width:100%; height:100%; object-fit:cover; display:block; pointer-events:none;" />
+                                <div style="position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.45); color:#d4af37; font-size:11px; font-weight:700; text-align:center; padding:6px 4px; letter-spacing:0.5px; pointer-events:none;">👆 Tap to see you</div>
+                            </div>
+                            <!-- Nav buttons -->
+                            <div style="display:flex; gap:8px; margin-bottom:8px;">
+                                <button class="btn" style="flex:1; background:linear-gradient(135deg,#92400e,#d4af37); color:#1a0a2e; font-weight:800; font-size:13px; border:none; border-radius:10px; padding:10px;" onclick="prevGuidedAff()">← Prev</button>
+                                <button class="btn" style="flex:1; background:linear-gradient(135deg,#92400e,#d4af37); color:#1a0a2e; font-weight:800; font-size:13px; border:none; border-radius:10px; padding:10px;" onclick="nextGuidedAff()">Next →</button>
+                            </div>
+                            <p id="guidedAffCounter" style="color:#d4af37; font-size:12px; text-align:center; margin-bottom:10px; font-weight:700;">1 / 12</p>
+                            <!-- Say it + hear it -->
+                            <div style="display:flex; gap:8px;">
+                                <button style="flex:1; background:rgba(212,175,55,0.15); border:2px solid #d4af37; color:#d4af37; border-radius:10px; padding:9px; font-size:12px; font-weight:700; cursor:pointer;" onclick="startMirrorListening()">🎤 Say It</button>
+                                <button style="flex:1; background:rgba(212,175,55,0.15); border:2px solid #d4af37; color:#d4af37; border-radius:10px; padding:9px; font-size:12px; font-weight:700; cursor:pointer;" onclick="mirrorRepeatAff()">🔊 Hear It</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Find Professional Help button moved to top emergency area -->
                 </div>
         </div>
 
@@ -12090,6 +12094,7 @@ Remember: Your goal is to be a supportive presence, not to fix everything. Somet
         // dropdown so items like "Daily Check-in" open their real card
         // instead of duplicating that UI inside the dropdown itself).
         function jumpToDashboardCard(cardId) {
+            if (cardId === 'quick-support-tools-card') { showSection('quick-support-tools-page'); window.scrollTo(0, 0); return; }
             if (cardId === 'daily-checkin-card') { showSection('daily-checkin-page'); window.scrollTo(0, 0); return; }
             showSection('dashboard');
             setTimeout(() => {
