@@ -2605,33 +2605,6 @@
 
 
 
-                <div class="card">
-
-                    <!-- Divine Affirmations Song mini banner -->
-                    <div style="margin-bottom: 16px; padding: 14px 16px; border-radius: 14px; background: linear-gradient(135deg,#0f172a,#1e3a2f); border: 1px solid rgba(34,197,94,0.45); display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                        <span style="font-size:26px;">🎵</span>
-                        <div style="flex:1; min-width:140px;">
-                            <div style="font-weight:800; font-size:13px; background:linear-gradient(90deg,#22c55e,#06b6d4,#3b82f6,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Divine Affirmations Song</div>
-                            <div style="font-size:12px; color:#a7f3d0;">Play daily for your dose of self-love 💗</div>
-                        </div>
-                        <button onclick="showSection('affirmation-cards'); setTimeout(function(){ var a=document.getElementById('divineAffAudio'); var btn=document.getElementById('divineAffPlayBtn'); if(a && a.paused){ a.play(); if(btn) btn.textContent='⏸️ Pause'; }}, 400);"
-                           style="background:linear-gradient(135deg,#22c55e,#06b6d4); color:white; font-weight:700; font-size:13px; padding:8px 16px; border-radius:10px; border:none; cursor:pointer; white-space:nowrap;">▶️ Play Now</button>
-                    </div>
-
-                    <div class="affirmation" id="daily-affirmation">
-                        <div class="affirmation-verse">"[Rabbi Akiva] used to say: Beloved is man, for he was created in [ה's] image; it is indicative of greater love that it was made known to him that he was created in [ה's] image…" (Avot 3:14)</div>
-                        <div class="affirmation-message">You were created with infinite worth and divine purpose. The very fact that you exist means ה' chose you — not by accident, but with love. You carry a spark of the Divine within you, and nothing can ever take that away. You are irreplaceable.</div>
-                    </div>
-                    <div style="display: flex; gap: 8px;">
-                        <button class="btn" onclick="newAffirmation()" style="flex: 1;">New Affirmation</button>
-                        <button class="btn heart-btn" onclick="heartAffirmation()" title="Save to My Affirmation Book">🤍</button>
-                    </div>
-                    <div style="display: flex; gap: 6px; margin-top: 8px;">
-                        <button onclick="shareCurrentAffirmation('whatsapp')" style="flex:1;padding:6px;background:#25D366;color:white;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;">WhatsApp</button>
-                        <button onclick="shareCurrentAffirmation('sms')" style="flex:1;padding:6px;background:#3b82f6;color:white;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;">Text</button>
-                        <button onclick="shareCurrentAffirmation('email')" style="flex:1;padding:6px;background:#22c55e;color:white;border:none;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;">Email</button>
-                    </div>
-                </div>
             </div>
         </div>
 
@@ -9000,18 +8973,6 @@ Remember: Your goal is to be a supportive presence, not to fix everything. Somet
             currentAffirmationIndex = newIndex;
             const a = affirmations[currentAffirmationIndex];
             const html = '<div class="affirmation-verse">' + a.verse + '</div><div class="affirmation-message">' + a.message + '</div>';
-            document.getElementById('daily-affirmation').innerHTML = html;
-            
-            // Apply background if specified
-            const affirmationContainer = document.getElementById('daily-affirmation');
-            if (a.background) {
-                affirmationContainer.style.background = a.background;
-                affirmationContainer.style.color = '#ffffff';
-            } else {
-                affirmationContainer.style.background = '';
-                affirmationContainer.style.color = '';
-            }
-            
             const moodEl = document.getElementById('daily-affirmation-mood');
             if (moodEl) {
                 moodEl.innerHTML = html;
