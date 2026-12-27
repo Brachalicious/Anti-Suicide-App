@@ -2601,80 +2601,7 @@
                      tool (#crisis section, "⚡ Quick Crisis Tools" subsection) so
                      all crisis-related content lives together in one organized
                      place instead of being split across the dashboard too. -->
-                <div class="card collapsed" id="daily-checkin-card">
-                    <h2 class="section-title collapsible" onclick="toggleDashboardCard(this)">Daily Check-in <span class="card-toggle-arrow">▾</span></h2>
-                    <p>How are you feeling today? Pick an emoji:</p>
-                    <div class="mood-scale">
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 1)" data-label="Devastated">😭</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 2)" data-label="Really Sad">😢</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 3)" data-label="Down">😞</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 4)" data-label="Low">😔</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 5)" data-label="Neutral">😐</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 6)" data-label="Okay">🙂</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 7)" data-label="Good">😊</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 8)" data-label="Happy">😄</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 9)" data-label="Really Happy">😁</div>
-                        <div class="mood-btn" onclick="selectMoodEmoji(this, 10)" data-label="Amazing!">🤩</div>
-                    </div>
-                    <div id="mood-emotion-label" style="display:none; text-align:center; margin: 10px 0 4px 0; font-size: 17px; font-weight: 700; color: #be185d; letter-spacing: 0.5px;"></div>
-                    <p style="margin-top: 8px; font-size: 14px; color: #d98fb6;">I'm also feeling:</p>
-                    <div class="feeling-tags" id="home-feeling-tags">
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">💔</span> Heartbroken</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😡</span> Angry</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😤</span> Frustrated</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😨</span> Scared</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😰</span> Anxious</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😱</span> Panicked</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤢</span> Sick</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😴</span> Tired</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😳</span> Embarrassed</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥺</span> Vulnerable</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😶</span> Numb</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤯</span> Overwhelmed</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😤</span> Irritated</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🫠</span> Drained</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😣</span> Stressed</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥰</span> Loved</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😌</span> Peaceful</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥳</span> Excited</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤗</span> Grateful</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">💪</span> Strong</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😤</span> Restless</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤔</span> Confused</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😕</span> Disappointed</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🫣</span> Ashamed</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😮‍💨</span> Relieved</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤕</span> Hurting</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😇</span> Hopeful</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥱</span> Bored</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🫥</span> Lonely</div>
-                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😪</span> Depressed</div>
-                    </div>
-                    <p style="margin-top: 16px;">Or use the slider to rate your mood (1-10):</p>
-                    <div class="mood-slider-container">
-                        <div class="mood-slider-value" id="home-slider-value">5</div>
-                        <input type="range" min="1" max="10" value="5" id="home-mood-slider" oninput="updateHomeSlider(this.value)">
-                        <div class="mood-slider-labels">
-                            <span>1 - Very Low</span>
-                            <span>5 - Okay</span>
-                            <span>10 - Great</span>
-                        </div>
-                    </div>
-                    <div style="margin: 12px 0;">
-                        <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #c0527e;">Add a GIF (optional):</label>
-                        <div style="display: flex; gap: 8px;">
-                            <input type="text" id="home-gif-search" placeholder="Search for a GIF..." style="flex: 1; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px;" onkeydown="if(event.key==='Enter')searchGifs('home')">
-                            <button class="btn" onclick="searchGifs('home')" style="width: auto; padding: 10px 16px;">Search</button>
-                        </div>
-                        <div id="home-gif-results" class="gif-results"></div>
-                        <div id="home-gif-preview" style="margin-top: 8px; display: none; text-align: center;">
-                            <img id="home-gif-preview-img" style="max-width: 200px; border-radius: 8px; border: 2px solid #3b82f6;">
-                            <button onclick="clearGif('home')" style="display: block; margin: 6px auto 0; background: none; border: none; color: #22c55e; cursor: pointer; font-size: 13px;">Remove GIF</button>
-                        </div>
-                    </div>
-                    <textarea class="mood-note-area" id="home-mood-note" placeholder="Leave a note about how you're feeling..."></textarea>
-                    <button class="btn" onclick="saveMoodHome()">Save Check-in</button>
-                </div>
+
 
                 <div class="card collapsed" id="quick-support-tools-card">
                     <h2 class="section-title collapsible" onclick="toggleDashboardCard(this)">Quick Support Tools <span class="card-toggle-arrow">▾</span></h2>
@@ -2753,6 +2680,83 @@
         </div>
 
         </div>
+        <div id="daily-checkin-page" class="section hidden">
+                <div class="card" id="daily-checkin-card">
+                    <h2 class="section-title collapsible" onclick="toggleDashboardCard(this)">Daily Check-in <span class="card-toggle-arrow">▾</span></h2>
+                    <p>How are you feeling today? Pick an emoji:</p>
+                    <div class="mood-scale">
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 1)" data-label="Devastated">😭</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 2)" data-label="Really Sad">😢</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 3)" data-label="Down">😞</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 4)" data-label="Low">😔</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 5)" data-label="Neutral">😐</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 6)" data-label="Okay">🙂</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 7)" data-label="Good">😊</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 8)" data-label="Happy">😄</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 9)" data-label="Really Happy">😁</div>
+                        <div class="mood-btn" onclick="selectMoodEmoji(this, 10)" data-label="Amazing!">🤩</div>
+                    </div>
+                    <div id="mood-emotion-label" style="display:none; text-align:center; margin: 10px 0 4px 0; font-size: 17px; font-weight: 700; color: #be185d; letter-spacing: 0.5px;"></div>
+                    <p style="margin-top: 8px; font-size: 14px; color: #d98fb6;">I'm also feeling:</p>
+                    <div class="feeling-tags" id="home-feeling-tags">
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">💔</span> Heartbroken</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😡</span> Angry</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😤</span> Frustrated</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😨</span> Scared</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😰</span> Anxious</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😱</span> Panicked</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤢</span> Sick</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😴</span> Tired</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😳</span> Embarrassed</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥺</span> Vulnerable</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😶</span> Numb</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤯</span> Overwhelmed</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😤</span> Irritated</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🫠</span> Drained</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😣</span> Stressed</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥰</span> Loved</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😌</span> Peaceful</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥳</span> Excited</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤗</span> Grateful</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">💪</span> Strong</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😤</span> Restless</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤔</span> Confused</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😕</span> Disappointed</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🫣</span> Ashamed</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😮‍💨</span> Relieved</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🤕</span> Hurting</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😇</span> Hopeful</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🥱</span> Bored</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">🫥</span> Lonely</div>
+                        <div class="feeling-tag" onclick="toggleFeeling(this)"><span class="tag-emoji">😪</span> Depressed</div>
+                    </div>
+                    <p style="margin-top: 16px;">Or use the slider to rate your mood (1-10):</p>
+                    <div class="mood-slider-container">
+                        <div class="mood-slider-value" id="home-slider-value">5</div>
+                        <input type="range" min="1" max="10" value="5" id="home-mood-slider" oninput="updateHomeSlider(this.value)">
+                        <div class="mood-slider-labels">
+                            <span>1 - Very Low</span>
+                            <span>5 - Okay</span>
+                            <span>10 - Great</span>
+                        </div>
+                    </div>
+                    <div style="margin: 12px 0;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500; color: #c0527e;">Add a GIF (optional):</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="home-gif-search" placeholder="Search for a GIF..." style="flex: 1; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 14px;" onkeydown="if(event.key==='Enter')searchGifs('home')">
+                            <button class="btn" onclick="searchGifs('home')" style="width: auto; padding: 10px 16px;">Search</button>
+                        </div>
+                        <div id="home-gif-results" class="gif-results"></div>
+                        <div id="home-gif-preview" style="margin-top: 8px; display: none; text-align: center;">
+                            <img id="home-gif-preview-img" style="max-width: 200px; border-radius: 8px; border: 2px solid #3b82f6;">
+                            <button onclick="clearGif('home')" style="display: block; margin: 6px auto 0; background: none; border: none; color: #22c55e; cursor: pointer; font-size: 13px;">Remove GIF</button>
+                        </div>
+                    </div>
+                    <textarea class="mood-note-area" id="home-mood-note" placeholder="Leave a note about how you're feeling..."></textarea>
+                    <button class="btn" onclick="saveMoodHome()">Save Check-in</button>
+                </div>
+        </div>
+
         <div id="chizuk" class="section hidden">
             <div class="card" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); border: 2px solid #f59e0b;">
                 <h2 class="section-title" style="color: #c0527e; font-family: Georgia, serif; font-size: 28px;">✨ Chizuk — Words of Strength</h2>
@@ -7312,6 +7316,19 @@ and please, hold onto me — forever and ever and ever. 🕊️💗</div>
         // MysticMinded³³ Bot Functions
         let isMysticChatLoading = false;
 
+        // Chizuk reply for MysticMinded bot, always with crisis lines
+        function addMysticChizuk(urgent) {
+            const chat = document.getElementById('mysticChatContainer');
+            if (!chat) return;
+            const c = allChizuk[Math.floor(Math.random() * allChizuk.length)];
+            const lines = 'call or text 988, or text HELLO to 741741. Outside the US: findahelpline.com';
+            const first = urgent ? '<strong>Your life matters. If you might act on these thoughts or are in danger, call 911 or your local emergency number now, or ' + lines + '</strong><br><br>' : '';
+            const last = urgent ? 'Can you reach someone to be with you right now? Are you safe?' : 'I am here. What is going on? If you are in crisis, ' + lines;
+            chat.innerHTML += '<div class="chat-message assistant"><div class="chat-avatar">🤖</div><div class="chat-bubble">' +
+                _linkifyHotlines(first + '✨ ' + c.text + '<br><em>' + c.source + '</em><br><br>' + last) + '</div></div>';
+            chat.scrollTop = chat.scrollHeight;
+        }
+
         async function sendMysticMessage() {
             const chatContainer = document.getElementById('mysticChatContainer');
             const inputEl = document.getElementById('mysticChatInput');
@@ -7327,6 +7344,12 @@ and please, hold onto me — forever and ever and ever. 🕊️💗</div>
             `;
             inputEl.value = '';
             chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            const urgent = /suicid|kill (myself|me)|want to die|end (it|my life)|hurt(ing)? myself|self.?harm|overdose|no reason to live/i.test(userMessage);
+            if (urgent || /\bch[iy]?z+u?k\b|\bhelp me\b/i.test(userMessage)) {
+                addMysticChizuk(urgent);
+                return;
+            }
             
             isMysticChatLoading = true;
             const sendBtn = document.querySelector('#mystic-bot .send-btn');
@@ -11987,6 +12010,7 @@ Remember: Your goal is to be a supportive presence, not to fix everything. Somet
                 document.getElementById('dashboard').classList.remove('hidden');
             }
             console.log(`Navigating to: ${section}`);
+            if (section === 'mystic-bot') { addMysticChizuk(false); }
             if (section === 'talk-to-god') { setTimeout(initTehillim, 100); setTimeout(initGenesisReader, 100); }
             if (section === 'what-i-tried') { setTimeout(initWhatITried, 100); }
             if (section === 'crisis-skills') { setTimeout(initCrisisSkillPanels, 100); }
@@ -12067,6 +12091,7 @@ Remember: Your goal is to be a supportive presence, not to fix everything. Somet
         // dropdown so items like "Daily Check-in" open their real card
         // instead of duplicating that UI inside the dropdown itself).
         function jumpToDashboardCard(cardId) {
+            if (cardId === 'daily-checkin-card') { showSection('daily-checkin-page'); window.scrollTo(0, 0); return; }
             showSection('dashboard');
             setTimeout(() => {
                 const card = document.getElementById(cardId);
